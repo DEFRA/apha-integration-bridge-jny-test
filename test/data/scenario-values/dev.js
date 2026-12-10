@@ -1,3 +1,42 @@
+const cattleBeefPurpose = {
+  code: 'CTT-BEEF-BB',
+  description: 'Cattle Beef Bull Beef'
+}
+
+const locationsWithPurposeFixtures = [
+  {
+    id: 'L1005123',
+    units: [
+      {
+        id: 'U1006358',
+        species: 'Chicken',
+        purposes: [
+          {
+            code: 'CHK-EGGLAYIN-EL',
+            description: 'Chicken Egg Laying Egg layers'
+          }
+        ]
+      },
+      {
+        id: 'U1005079',
+        species: 'Cattle',
+        purposes: [cattleBeefPurpose]
+      }
+    ]
+  },
+  {
+    id: 'L1004758',
+    units: [
+      {
+        id: 'U1005193',
+        species: 'Cattle',
+        purposes: [cattleBeefPurpose]
+      },
+      { id: 'U1006857', species: 'Cattle', purposes: [] }
+    ]
+  }
+]
+
 export default {
   holdings: {
     validCph: '02/057/0030',
@@ -13,6 +52,11 @@ export default {
     invalidPageSize: {
       tooLarge: '101'
     }
+  },
+  locationPurposes: {
+    cph: '07/094/0117',
+    ids: locationsWithPurposeFixtures.map((location) => location.id),
+    locations: locationsWithPurposeFixtures
   },
   workorders: {
     maxPageSize: '100',
