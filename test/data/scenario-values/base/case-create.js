@@ -50,6 +50,10 @@ export default {
       }
     ],
     keyFacts: {
+      country: {
+        type: 'text',
+        value: 'England'
+      },
       licenceType: {
         type: 'text',
         value: 'TB15'
@@ -112,5 +116,6 @@ export default {
       }
     }
   },
-  missingApplicationReferenceMessage: 'applicationReferenceNumber" is required'
+  missingApplicationReferenceMessage:
+    'Required property "applicationReferenceNumber" is missing'
 }

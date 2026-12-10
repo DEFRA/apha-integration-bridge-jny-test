@@ -137,6 +137,34 @@ Then(
 )
 
 Then(
+  'the response should include livestock unit purposes for {string}',
+  function (fixtures) {
+    const locations = assertOkResponseWithDataArray(this.response)
+
+    for (const expectedLocation of resolveFindValueArg(fixtures)) {
+      const location = locations.find((item) => item.id === expectedLocation.id)
+      expect(location, `Location ${expectedLocation.id}`).to.be.an('object')
+      assertLocationShape(location)
+
+      for (const expectedUnit of expectedLocation.units) {
+        const unit = location.livestockUnits.find(
+          (item) => item.id === expectedUnit.id
+        )
+        const context = `Livestock unit ${expectedUnit.id} at ${location.id}`
+        expect(unit, context).to.be.an('object')
+        expect(unit.species, `${context} species`).to.equal(
+          expectedUnit.species
+        )
+        expect(unit.animalQuantities, `${context} quantity`).to.be.a('number')
+        expect(unit.purposes, `${context} purposes`).to.deep.equal(
+          expectedUnit.purposes
+        )
+      }
+    }
+  }
+)
+
+Then(
   'the locations find API should return masked PII fields',
   async function () {
     assertLocationPiiMasked(assertOkResponseWithDataArray(this.response))
